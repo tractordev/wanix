@@ -97,6 +97,7 @@ main {
 .recipes-section,
 .dropin-section,
 .story-section,
+.newsletter-section,
 .site-footer {
   width: 100%;
   max-width: var(--content-width);
@@ -108,7 +109,8 @@ main {
 .api-section,
 .recipes-section,
 .dropin-section,
-.story-section {
+.story-section,
+.newsletter-section {
   padding-block: var(--section-pad-y);
 }
 
@@ -635,6 +637,87 @@ main {
   font-size: var(--fs-small);
 }
 
+/* newsletter section */
+
+.newsletter-section {
+  text-align: center;
+  background: var(--color-bg-dropin);
+}
+
+.newsletter-section h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-3);
+}
+
+.newsletter-section .lede {
+  margin-bottom: var(--space-6);
+}
+
+.nl-form {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+.nl-form input[type="email"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+.nl-form input[type="email"]::placeholder {
+  color: var(--color-text-faint);
+}
+
+.nl-form input[type="email"]:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.nl-form button {
+  flex: none;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--color-on-dark);
+  background: var(--color-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-4);
+  cursor: pointer;
+}
+
+.nl-form button:hover {
+  background: var(--color-dark-alt);
+}
+
+.nl-form button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.nl-hp {
+  position: absolute;
+  left: -5000px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* footer */
 
 .site-footer {
@@ -698,6 +781,7 @@ main {
   .recipes-section,
   .dropin-section,
   .story-section,
+  .newsletter-section,
   .site-footer {
     padding-inline: var(--space-5);
   }
@@ -721,5 +805,9 @@ main {
 
   .footer-nav {
     gap: var(--space-4);
+  }
+
+  .nl-form {
+    flex-direction: column;
   }
 }
