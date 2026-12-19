@@ -158,6 +158,13 @@ export class OpenFile extends Fd {
     return { ret: wasi.ERRNO_SUCCESS, offset: this.position };
   }
 
+  fd_tell(): { ret: number; offset: bigint } {
+    return {
+      ret: wasi.ERRNO_SUCCESS,
+      offset: this.position,
+    };
+  }
+
   fd_write(data: Uint8Array): { ret: number; nwritten: number } {
     if (this.file.readonly) return { ret: wasi.ERRNO_BADF, nwritten: 0 };
 

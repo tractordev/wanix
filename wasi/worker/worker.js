@@ -101,10 +101,14 @@ function messageHandler(fs, call, tid) {
             break;
 
         case "fd_read":
-            // const at = e.data.at;
-            const data = await fs.read(e.data.fd, e.data.count/*, at*/);
-            call.respond(data);
-            break;
+          const data = await fs.read(
+            e.data.fd,
+            e.data.count,
+            e.data.at
+          );
+
+          call.respond(data);
+          break;
 
         case "fd_write":
             // const at = e.data.at;
