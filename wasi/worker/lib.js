@@ -3782,6 +3782,12 @@ var OpenFile2 = class extends Fd {
     this.position = calculated_offset;
     return { ret: wasi_defs_exports.ERRNO_SUCCESS, offset: this.position };
   }
+  fd_tell() {
+    return {
+      ret: wasi_defs_exports.ERRNO_SUCCESS,
+      offset: this.position
+    };
+  }
   fd_write(data) {
     if (this.file.readonly) return { ret: wasi_defs_exports.ERRNO_BADF, nwritten: 0 };
     const n = this.file.handle.write(data, { at: Number(this.position) });
@@ -4275,8 +4281,12 @@ var FileHandle = class extends WanixHandle {
     if (options?.at) {
       at = options.at;
     }
-    const count = buffer.byteLength;
-    const data = this.caller.call("fd_read", { fd: this.fd, count, at });
+    const count = Math.min(buffer.byteLength, 16e3);
+    const data = this.caller.call("fd_read", {
+      fd: this.fd,
+      count,
+      ...this.path.startsWith("#task/") ? {} : { at }
+    });
     if (data === null) {
       return 0;
     }
@@ -8466,9 +8476,12 @@ var WanixHandle2 = class {
     this.logger(`openFile ${name} ${flags} ${mode}`);
     return (await this.peer.call("OpenFile", [name, flags, mode])).value;
   }
-  async read(fd, count) {
-    this.logger(`read ${fd} ${count}`);
-    return (await this.peer.call("Read", [fd, count])).value;
+  async read(fd, count, offset) {
+    this.logger(
+      offset === void 0 ? `read ${fd} ${count}` : `read ${fd} ${count} ${offset}`
+    );
+    const args = offset === void 0 ? [fd, count] : [fd, count, offset];
+    return (await this.peer.call("Read", args)).value;
   }
   async write(fd, data) {
     this.logger(`write ${fd} len(${data.length})`);

@@ -4044,9 +4044,12 @@ var WanixHandle = class {
     this.logger(`openFile ${name} ${flags} ${mode}`);
     return (await this.peer.call("OpenFile", [name, flags, mode])).value;
   }
-  async read(fd, count) {
-    this.logger(`read ${fd} ${count}`);
-    return (await this.peer.call("Read", [fd, count])).value;
+  async read(fd, count, offset) {
+    this.logger(
+      offset === void 0 ? `read ${fd} ${count}` : `read ${fd} ${count} ${offset}`
+    );
+    const args = offset === void 0 ? [fd, count] : [fd, count, offset];
+    return (await this.peer.call("Read", args)).value;
   }
   async write(fd, data) {
     this.logger(`write ${fd} len(${data.length})`);

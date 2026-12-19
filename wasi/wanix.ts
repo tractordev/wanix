@@ -40,8 +40,15 @@ export class FileHandle extends WanixHandle {
         if (options?.at) {
             at = options.at;
         }
-        const count = buffer.byteLength;
-        const data = this.caller.call("fd_read", { fd: this.fd, count, at });
+
+        const count = Math.min(buffer.byteLength, 16000);
+
+        const data = this.caller.call("fd_read", {
+            fd: this.fd,
+            count,
+            ...(this.path.startsWith("#task/") ? {} : { at }),
+        });
+
         if (data === null) {
             return 0;
         }
