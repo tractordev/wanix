@@ -704,11 +704,6 @@ main {
   outline-offset: 2px;
 }
 
-.nl-hp {
-  position: absolute;
-  left: -5000px;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
