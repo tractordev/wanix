@@ -660,10 +660,8 @@ rc% <span class="cursor" aria-hidden="true"></span></code></pre>
       Wanix updates go out in progrium's monthly newsletter, along with new articles and news on other projects.
     </p>
 
-    <!-- Listmonk public subscription form; same list as progrium.xyz -->
-    <form class="nl-form" action="https://list.progrium.io/subscription/form" method="post" aria-label="Newsletter">
-      <input type="hidden" name="l" value="2d986725-cabc-4de4-81ea-294cee946cf6">
-      <span class="nl-hp" aria-hidden="true"><input type="text" name="nonce" tabindex="-1" value="" autocomplete="off"></span>
+    <!-- Opens Listmonk's signup page with ?email= filled in; people finish there, since it has a captcha -->
+    <form class="nl-form" action="https://list.progrium.io/subscription/form" method="get" aria-label="Newsletter">
       <label for="nl-email" class="sr-only">Email address</label>
       <input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
       <button type="submit">Subscribe</button>
